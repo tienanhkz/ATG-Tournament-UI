@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bảng điều khiển ban tổ chức</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0E17}
+a{color:#F5B841}a:hover{color:#FFD27A}
+.reg{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.reg th,.reg td{border-bottom:1px solid #222B3D;padding:11px 14px;text-align:left}
+.reg tbody tr:last-child td,.reg tbody tr:last-child th{border-bottom:none}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#0A0E17;color:#E8ECF4;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:15px;line-height:1.5;display:flex;flex-wrap:wrap;align-items:stretch">
+
+<aside style="flex:1 1 230px;background:#0D121D;border-right:1px solid #1C2434;padding:20px 14px;display:flex;flex-direction:column;gap:4px;box-sizing:border-box">
+<a href="index.html" style="display:flex;align-items:center;gap:10px;padding:6px 10px 18px;text-decoration:none;color:#E8ECF4">
+<svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2 31 9v16l-14 7-14-7V9z" fill="none" stroke="{{accent}}" stroke-width="2.5"/><path d="M11 22 17 10l6 12M13.5 18h7" fill="none" stroke="#E8ECF4" stroke-width="2.2" stroke-linecap="round"/></svg>
+<span style="font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:18px">ATG ARENA <span style="color:#9AA6BD;font-weight:500;font-size:13px">BTC</span></span>
+</a>
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="7">
+<button onClick="{{n.pick}}" aria-current="{{n.current}}" style="{{n.style}}">{{n.label}}<span style="{{n.countStyle}}">{{n.count}}</span></button>
+</sc-for>
+<div style="margin-top:18px;padding:14px;border:1px solid #222B3D;border-radius:12px;background:#121826">
+<div style="color:#9AA6BD;font-size:12px;font-weight:700;letter-spacing:.06em">GIẢI ĐANG QUẢN LÝ</div>
+<div style="font-weight:700;margin-top:4px">ATG Championship Xuân 2027</div>
+<div style="color:#9AA6BD;font-size:13px">Vòng bảng · 24/56 trận</div>
+<div style="height:6px;background:#222B3D;border-radius:4px;margin-top:10px;overflow:hidden"><div style="width:43%;height:100%;background:{{accent}}"></div></div>
+</div>
+</aside>
+
+<main style="flex:999 1 640px;min-width:0;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px">
+<div><div style="color:#9AA6BD;font-size:13px">Thứ Bảy, 09/01/2027</div><h1 style="margin:0;font-family:'Chakra Petch',sans-serif;font-size:34px">Bảng điều khiển giải đấu</h1></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<button style="min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #2E3850;background:#121826;color:#E8ECF4;font:inherit;font-weight:600;cursor:pointer">Xuất lịch đấu</button>
+<button style="min-height:44px;padding:0 18px;border-radius:10px;border:none;background:{{accent}};color:#14100A;font:inherit;font-weight:700;cursor:pointer">+ Tạo giải mới</button>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+<div style="background:#121826;border:1px solid #222B3D;border-radius:14px;padding:16px"><div style="color:#9AA6BD;font-size:13px">Đội đã duyệt</div><div style="font-family:'Chakra Petch',sans-serif;font-size:30px;font-weight:700">8<span style="color:#8C97AD;font-size:18px">/10 hồ sơ</span></div></div>
+<div style="background:#121826;border:1px solid #222B3D;border-radius:14px;padding:16px"><div style="color:#9AA6BD;font-size:13px">Trận hôm nay</div><div style="font-family:'Chakra Petch',sans-serif;font-size:30px;font-weight:700">2 <span style="color:#FF8A7A;font-size:14px;font-weight:600">1 đang live</span></div></div>
+<div style="background:#121826;border:1px solid #222B3D;border-radius:14px;padding:16px"><div style="color:#9AA6BD;font-size:13px">Chờ nhập kết quả</div><div style="font-family:'Chakra Petch',sans-serif;font-size:30px;font-weight:700">1</div></div>
+<div style="background:#121826;border:1px solid #3A2420;border-radius:14px;padding:16px"><div style="color:#9AA6BD;font-size:13px">Khiếu nại mở</div><div style="font-family:'Chakra Petch',sans-serif;font-size:30px;font-weight:700;color:#FF9A8C">1</div></div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start">
+
+<section style="flex:999 1 460px;min-width:0;background:#121826;border:1px solid #222B3D;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+<div><h2 style="margin:0;font-family:'Chakra Petch',sans-serif;font-size:22px">Nhập kết quả trận</h2><div style="color:#9AA6BD;font-size:13px">TLW vs SKL · 17:00 · BO5 · Trọng tài: [TÊN TRỌNG TÀI]</div></div>
+<div style="font-family:'Chakra Petch',sans-serif;font-size:34px;font-weight:700">{{scoreA}}<span style="color:#5B667D;padding:0 8px">:</span>{{scoreB}}</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{games}}" as="g" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#0D121D;border:1px solid #1E2738;border-radius:12px;padding:10px 12px">
+<span style="width:56px;color:#9AA6BD;font-weight:600">Ván {{g.n}}</span>
+<button onClick="{{g.pickA}}" aria-pressed="{{g.aOn}}" style="{{g.aStyle}}">TLW thắng</button>
+<button onClick="{{g.pickB}}" aria-pressed="{{g.bOn}}" style="{{g.bStyle}}">SKL thắng</button>
+<span style="margin-left:auto;color:#9AA6BD;font-size:13px">{{g.note}}</span>
+</div>
+</sc-for>
+</div>
+<div style="border-top:1px solid #222B3D;padding-top:14px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span style="font-weight:700">Cấm chọn ván {{nextGame}}</span><span style="color:#9AA6BD;font-size:13px">Global Ban Pick: {{bpLabel}}</span></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#9AA6BD">Cấm của TLW (4)<input value="Florentino, Nakroth, Elsu, Zata" style="min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #2A3449;background:#0D121D;color:#E8ECF4;font:inherit"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#9AA6BD">Cấm của SKL (4)<input value="Tulen, Yena, Ryoma, Veres" style="min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #2A3449;background:#0D121D;color:#E8ECF4;font:inherit"></label>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button onClick="{{lock}}" style="min-height:44px;padding:0 18px;border-radius:10px;border:none;background:{{accent}};color:#14100A;font:inherit;font-weight:700;cursor:pointer">{{lockLabel}}</button>
+<button style="min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #2E3850;background:transparent;color:#E8ECF4;font:inherit;cursor:pointer">Đẩy lên overlay stream</button>
+</div>
+</div>
+</section>
+
+<section style="flex:1 1 320px;min-width:0;background:#121826;border:1px solid #222B3D;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:'Chakra Petch',sans-serif;font-size:22px">Thiết lập thể thức</h2>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="color:#9AA6BD;font-size:13px;font-weight:600">Vòng bảng</span>
+<div role="group" aria-label="Thể thức vòng bảng" style="display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{formats}}" as="f" hint-placeholder-count="3">
+<button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}"><span style="font-weight:600">{{f.label}}</span><span style="color:#9AA6BD;font-size:13px">{{f.sub}}</span></button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="color:#9AA6BD;font-size:13px;font-weight:600">Số ván mỗi trận</span>
+<div role="group" aria-label="Số ván" style="display:flex;gap:6px">
+<sc-for list="{{bos}}" as="b" hint-placeholder-count="3">
+<button onClick="{{b.pick}}" aria-pressed="{{b.on}}" style="{{b.style}}">{{b.label}}</button>
+</sc-for>
+</div>
+</div>
+<button onClick="{{toggleBP}}" aria-pressed="{{bpOn}}" style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border-radius:12px;border:1px solid #2A3449;background:#0D121D;color:#E8ECF4;font:inherit;cursor:pointer;text-align:left">
+<span><span style="display:block;font-weight:600">Global Ban Pick</span><span style="color:#9AA6BD;font-size:13px">Khóa tướng đã chọn tới hết loạt</span></span>
+<span style="{{bpTrack}}"><span style="{{bpKnob}}"></span></span>
+</button>
+<div style="background:#0D121D;border:1px dashed #2E3850;border-radius:12px;padding:12px 14px;color:#C9D2E3;font-size:14px">Dự kiến: <b>{{summary}}</b></div>
+</section>
+</div>
+
+<section style="background:#121826;border:1px solid #222B3D;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+<h2 style="margin:0;font-family:'Chakra Petch',sans-serif;font-size:22px">Hồ sơ đăng ký đội</h2>
+<label style="display:flex;align-items:center;gap:8px;color:#9AA6BD;font-size:13px">Tìm đội<input placeholder="Tên đội, đội trưởng…" style="min-height:40px;width:220px;padding:0 12px;border-radius:10px;border:1px solid #2A3449;background:#0D121D;color:#E8ECF4;font:inherit"></label>
+</div>
+<div style="overflow-x:auto">
+<table class="reg" style="min-width:760px;font-size:14px">
+<thead><tr style="color:#9AA6BD;font-size:13px">
+<th scope="col" style="width:30%">Đội</th><th scope="col" style="width:18%">Đội trưởng</th><th scope="col" style="width:12%">Thành viên</th><th scope="col" style="width:14%">Nộp lúc</th><th scope="col" style="width:13%">Trạng thái</th><th scope="col" style="width:13%">Thao tác</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="font-weight:600">Thăng Long Warriors</th><td>[ĐỘI TRƯỞNG]</td><td>7/7</td><td style="color:#9AA6BD">02/12 · 10:14</td><td><span style="background:#10261A;color:#7EE0A6;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700">Đã duyệt</span></td><td><a href="#" style="font-weight:600">Xem hồ sơ</a></td></tr>
+<tr><th scope="row" style="font-weight:600">Sài Gòn Kỳ Lân</th><td>[ĐỘI TRƯỞNG]</td><td>6/7</td><td style="color:#9AA6BD">03/12 · 21:40</td><td><span style="background:#10261A;color:#7EE0A6;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700">Đã duyệt</span></td><td><a href="#" style="font-weight:600">Xem hồ sơ</a></td></tr>
+<tr><th scope="row" style="font-weight:600">Bình Dương Phantom</th><td>[ĐỘI TRƯỞNG]</td><td>5/7</td><td style="color:#9AA6BD">14/12 · 08:02</td><td><span style="background:#2A2210;color:#F5B841;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700">Chờ duyệt</span></td><td><a href="#" style="font-weight:600">Duyệt</a></td></tr>
+<tr><th scope="row" style="font-weight:600">Vũng Tàu Sharks</th><td>[ĐỘI TRƯỞNG]</td><td>4/7</td><td style="color:#9AA6BD">15/12 · 23:18</td><td><span style="background:#2A1512;color:#FF9A8C;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700">Thiếu người</span></td><td><a href="#" style="font-weight:600">Nhắc bổ sung</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F5B841","options":["#F5B841","#4CC3FF","#FF6A5C","#7EE0A6"]},"$preview":{"width":1360,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'res', wins: ['A','B','A',null,null], fmt: 'rr2', bo: 5, bp: true, locked: false }; }
+  renderVals() {
+    const accent = this.props.accent ?? '#F5B841';
+    const st = this.state;
+    const NAV = [['ov','Tổng quan',''],['teams','Đội tham dự','10'],['sched','Lịch & trọng tài',''],['res','Nhập kết quả','1'],['bp','Cấm chọn',''],['stream','Overlay stream',''],['dis','Khiếu nại','1'],['set','Cài đặt giải','']];
+    const nav = NAV.map(([id,label,count]) => { const on = st.tab === id; return { label, count,
+      current: on ? 'page' : 'false',
+      countStyle: count ? 'margin-left:auto;background:#2A3449;color:#E8ECF4;border-radius:999px;padding:0 8px;font-size:12px;font-weight:700' : 'display:none',
+      style: 'display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 12px;border-radius:10px;border:none;font:inherit;text-align:left;cursor:pointer;' + (on ? 'background:#1A2232;color:' + accent + ';font-weight:700' : 'background:transparent;color:#C9D2E3'),
+      pick: () => this.setState({ tab: id }) }; });
+    const need = Math.ceil(st.bo / 2);
+    let a = 0, b = 0, over = false;
+    const btn = (on, c) => 'min-height:40px;padding:0 14px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer;' + (on ? 'background:' + c + ';color:#0A0E17;border:1px solid ' + c : 'background:transparent;color:#C9D2E3;border:1px solid #2A3449');
+    const games = Array.from({ length: st.bo }, (_, i) => {
+      const w = over ? null : st.wins[i];
+      if (w === 'A') a++; if (w === 'B') b++;
+      const note = over ? 'Không cần đấu' : (w ? 'Đã ghi' : 'Chưa có');
+      if (a >= need || b >= need) over = true;
+      const set = (v) => () => { const ws = st.wins.slice(); ws[i] = ws[i] === v ? null : v; this.setState({ wins: ws, locked: false }); };
+      return { n: i + 1, note, aOn: String(w === 'A'), bOn: String(w === 'B'), aStyle: btn(w === 'A', '#7FD3FF'), bStyle: btn(w === 'B', '#FF9A8C'), pickA: set('A'), pickB: set('B') };
+    });
+    const FMT = [['rr2','Vòng tròn 2 lượt','8 đội · 56 trận · top 6 đi tiếp'],['rr1','Vòng tròn 1 lượt','8 đội · 28 trận · top 6 đi tiếp'],['se','Loại trực tiếp','8 đội · 7 trận · không vòng bảng']];
+    const card = (on) => 'display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:10px 14px;border-radius:12px;font:inherit;color:#E8ECF4;cursor:pointer;text-align:left;background:' + (on ? '#1A2232' : '#0D121D') + ';border:1px solid ' + (on ? accent : '#2A3449');
+    const formats = FMT.map(([id,label,sub]) => ({ label, sub, on: String(st.fmt === id), style: card(st.fmt === id), pick: () => this.setState({ fmt: id }) }));
+    const bos = [3,5,7].map(n => ({ label: 'BO' + n, on: String(st.bo === n), style: 'flex:1;' + btn(st.bo === n, accent) + ';min-height:44px', pick: () => this.setState({ bo: n }) }));
+    const f = FMT.find(x => x[0] === st.fmt);
+    return {
+      accent, nav, games, formats, bos,
+      scoreA: a, scoreB: b, nextGame: Math.min(a + b + 1, st.bo),
+      bpOn: String(st.bp), bpLabel: st.bp ? 'bật' : 'tắt',
+      bpTrack: 'width:46px;height:26px;flex:none;border-radius:999px;position:relative;background:' + (st.bp ? accent : '#2A3449'),
+      bpKnob: 'position:absolute;top:3px;left:' + (st.bp ? '23px' : '3px') + ';width:20px;height:20px;border-radius:50%;background:#0A0E17',
+      toggleBP: () => this.setState({ bp: !st.bp }),
+      lock: () => this.setState({ locked: true }),
+      lockLabel: st.locked ? '✓ Đã khóa kết quả' : (over ? 'Khóa kết quả trận' : 'Lưu ván'),
+      summary: f[1] + ', BO' + st.bo + (st.bp ? ', có Global Ban Pick' : ', cấm chọn thường') + ' · ' + f[2]
+    };
+  }
+}
+</script>
+</body>
+</html>
