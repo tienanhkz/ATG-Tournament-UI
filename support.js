@@ -86,6 +86,10 @@
       const decl = JSON.parse(script.getAttribute('data-props') || '{}');
       for (const k in decl) if (k[0] !== '$' && decl[k] && 'default' in decl[k]) props[k] = decl[k].default;
     } catch (e) { console.warn('data-props không đọc được', e); }
+    // Ghi đè từ đường link, ví dụ overlay/series.html?results=BBAAA&countdown=300
+    new URLSearchParams(location.search).forEach((v, k) => {
+      props[k] = v === 'true' ? true : v === 'false' ? false : (v !== '' && !isNaN(v) ? Number(v) : v);
+    });
 
     const Component = new Function('DCLogic', script.textContent + '\nreturn Component;')(DCLogic);
     const comp = new Component(props);

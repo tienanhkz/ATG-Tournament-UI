@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Overlay trong trận</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,500..900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:transparent}
+.it{width:22px;height:22px;border-radius:4px;background:#2A1B22;border:1px solid #4A2A36}
+.hx{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff}
+.row{display:flex;align-items:center;gap:8px;height:30px}
+.nm{font-weight:800;font-size:15px;letter-spacing:.02em;width:108px}
+.kda{font-weight:700;font-size:15px;width:62px;text-align:center}
+.gd{font-weight:700;font-size:14px;width:54px;color:#FFD36A}
+</style>
+</helmet>
+<div style="width:1920px;height:1080px;position:relative;overflow:hidden;font-family:'Saira',sans-serif;color:#fff;background:{{bg}}">
+
+<sc-if value="{{showGame}}" hint-placeholder-val="{{true}}">
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#6B5A63;font-size:28px;font-weight:600;letter-spacing:.2em">KHU VỰC HÌNH TRẬN ĐẤU</div>
+<div style="position:absolute;left:24px;top:24px;width:300px;height:300px;border:2px dashed #4A3A44;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#6B5A63;font-size:16px">Bản đồ nhỏ của game</div>
+</sc-if>
+
+<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);display:flex;align-items:stretch;height:70px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))">
+<div style="width:96px;background:#13A887;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);display:flex;align-items:center;justify-content:center"><div data-picture-slot="contain" style="width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800">LOGO</div></div>
+<div style="background:linear-gradient(#170D12,#0B0609);display:flex;align-items:center;gap:22px;padding:0 22px">
+<div style="display:flex;flex-direction:column;align-items:center;line-height:1"><span style="font-size:34px;font-weight:900;font-stretch:115%;color:#5EA2FF">TLW</span><span style="display:flex;gap:4px;margin-top:4px"><i style="width:9px;height:9px;transform:rotate(45deg);background:#5EA2FF"></i><i style="width:9px;height:9px;transform:rotate(45deg);background:#5EA2FF"></i><i style="width:9px;height:9px;transform:rotate(45deg);border:1.5px solid #5EA2FF;box-sizing:border-box"></i><i style="width:9px;height:9px;transform:rotate(45deg);border:1.5px solid #5EA2FF;box-sizing:border-box"></i></span></div>
+<div style="display:flex;gap:16px;font-size:20px;font-weight:700"><span title="Rồng" style="display:flex;flex-direction:column;align-items:center;line-height:1.1"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M2 14 7 4l4 6 4-8 5 12z" fill="#5EA2FF"/></svg>2</span><span style="display:flex;flex-direction:column;align-items:center;line-height:1.1"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1 3 9h4l-2 8 8-10H9z" fill="#5EA2FF"/></svg>1</span><span style="display:flex;flex-direction:column;align-items:center;line-height:1.1"><svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1 3 6v11h8V6z" fill="#5EA2FF"/></svg>5</span></div>
+<div style="display:flex;align-items:center;gap:6px;font-size:22px;font-weight:700"><span style="width:20px;height:20px;border-radius:50%;background:#E9B43A;border:2px solid #FFE08A;box-sizing:border-box"></span>36.1K</div>
+</div>
+<div style="background:#0B0609;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 18px;border-left:1px solid #3A2430;border-right:1px solid #3A2430">
+<span style="font-size:18px;font-weight:700;color:#E8DDE2;line-height:1">10:51</span>
+<span style="display:flex;align-items:baseline;gap:8px;line-height:1.1"><b style="font-size:32px;color:#5EA2FF">7</b><span style="font-size:11px;color:#B59AA6;letter-spacing:.1em">HẠ</span><b style="font-size:32px;color:#FF4766">4</b></span>
+</div>
+<div style="background:linear-gradient(#170D12,#0B0609);display:flex;align-items:center;gap:22px;padding:0 22px">
+<div style="display:flex;align-items:center;gap:6px;font-size:22px;font-weight:700"><span style="width:20px;height:20px;border-radius:50%;background:#E9B43A;border:2px solid #FFE08A;box-sizing:border-box"></span>31.5K</div>
+<div style="display:flex;gap:16px;font-size:20px;font-weight:700"><span style="display:flex;flex-direction:column;align-items:center;line-height:1.1"><svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1 3 6v11h8V6z" fill="#FF4766"/></svg>2</span><span style="display:flex;flex-direction:column;align-items:center;line-height:1.1"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1 3 9h4l-2 8 8-10H9z" fill="#FF4766"/></svg>0</span><span style="display:flex;flex-direction:column;align-items:center;line-height:1.1"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M2 14 7 4l4 6 4-8 5 12z" fill="#FF4766"/></svg>1</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;line-height:1"><span style="font-size:34px;font-weight:900;font-stretch:115%;color:#FF4766">SKL</span><span style="display:flex;gap:4px;margin-top:4px"><i style="width:9px;height:9px;transform:rotate(45deg);border:1.5px solid #FF4766;box-sizing:border-box"></i><i style="width:9px;height:9px;transform:rotate(45deg);background:#FF4766"></i><i style="width:9px;height:9px;transform:rotate(45deg);background:#FF4766"></i><i style="width:9px;height:9px;transform:rotate(45deg);background:#FF4766"></i></span></div>
+</div>
+<div style="width:96px;background:#FF6A1A;clip-path:polygon(0 0,82% 0,100% 100%,0 100%);display:flex;align-items:center;justify-content:center"><div data-picture-slot="contain" style="width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800">LOGO</div></div>
+</div>
+<div style="position:absolute;top:70px;left:50%;transform:translateX(-50%);background:#FF1E4E;padding:2px 16px;font-size:13px;font-weight:800;letter-spacing:.12em;border-radius:0 0 8px 8px">PLAYOFFS · TRẬN 10 · BO7 · VÁN 6</div>
+<div data-picture-slot="contain" style="position:absolute;top:14px;right:28px;width:200px;height:56px;background:rgba(0,0,0,.35);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#CDB9C3">Nhà tài trợ</div>
+
+<div style="position:absolute;left:0;right:0;bottom:0;height:176px;display:flex;align-items:stretch;background:linear-gradient(180deg,rgba(18,8,12,.92),#0B0609);border-top:2px solid #FF1E4E">
+<div data-picture-slot style="width:250px;flex:none;background:#1E1218;position:relative;display:flex;align-items:center;justify-content:center;color:#9C8591;font-size:14px">Webcam TLW<span style="position:absolute;left:0;right:0;bottom:0;background:#1C4FD8;font-size:15px;font-weight:800;color:#fff;padding:3px 10px">TLW ZEPH</span></div>
+
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding:0 14px;gap:2px">
+<div class="row"><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="gd">7.2K</span><span class="kda">2/0/1</span><span class="nm" style="text-align:right;color:#8FC0FF">ZEPH</span><span class="hx" style="background:#2E5FA8">Fl</span></div>
+<div class="row"><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="gd">9.0K</span><span class="kda">3/1/2</span><span class="nm" style="text-align:right;color:#8FC0FF">NOVA</span><span class="hx" style="background:#2E5FA8">Na</span></div>
+<div class="row"><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="gd">6.4K</span><span class="kda">1/1/4</span><span class="nm" style="text-align:right;color:#8FC0FF">KIRA</span><span class="hx" style="background:#2E5FA8">Tu</span></div>
+<div class="row"><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="gd">7.9K</span><span class="kda">1/1/3</span><span class="nm" style="text-align:right;color:#8FC0FF">VEXX</span><span class="hx" style="background:#2E5FA8">El</span></div>
+<div class="row"><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="gd">5.6K</span><span class="kda">0/1/6</span><span class="nm" style="text-align:right;color:#8FC0FF">MOCHI</span><span class="hx" style="background:#2E5FA8">Ze</span></div>
+</div>
+
+<div style="width:92px;flex:none;display:flex;flex-direction:column;justify-content:center;gap:2px;font-weight:700;font-size:14px;text-align:center">
+<div style="height:30px;line-height:30px;color:#8FC0FF">◂ 1.1k</div><div style="height:30px;line-height:30px;color:#8FC0FF">◂ 2.5k</div><div style="height:30px;line-height:30px;color:#8FC0FF">◂ 0.4k</div><div style="height:30px;line-height:30px;color:#8FC0FF">◂ 0.8k</div><div style="height:30px;line-height:30px;color:#FF8A9C">0.1k ▸</div>
+</div>
+
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 14px;gap:2px">
+<div class="row"><span class="hx" style="background:#A8283E">Mu</span><span class="nm" style="color:#FF8A9C">BLAZE</span><span class="kda">1/0/0</span><span class="gd">6.1K</span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span></div>
+<div class="row"><span class="hx" style="background:#A8283E">Ra</span><span class="nm" style="color:#FF8A9C">HYPER</span><span class="kda">1/2/1</span><span class="gd">6.5K</span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span></div>
+<div class="row"><span class="hx" style="background:#A8283E">Li</span><span class="nm" style="color:#FF8A9C">LUMI</span><span class="kda">1/2/1</span><span class="gd">6.0K</span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span></div>
+<div class="row"><span class="hx" style="background:#A8283E">Ha</span><span class="nm" style="color:#FF8A9C">SORA</span><span class="kda">1/1/1</span><span class="gd">7.1K</span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span></div>
+<div class="row"><span class="hx" style="background:#A8283E">Ar</span><span class="nm" style="color:#FF8A9C">PIPO</span><span class="kda">0/2/2</span><span class="gd">5.7K</span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span><span class="it"></span></div>
+</div>
+
+<div data-picture-slot style="width:250px;flex:none;background:#1E1218;position:relative;display:flex;align-items:center;justify-content:center;color:#9C8591;font-size:14px">Webcam SKL<span style="position:absolute;left:0;right:0;bottom:0;background:#D81E45;font-size:15px;font-weight:800;color:#fff;padding:3px 10px;text-align:right">SKL BLAZE</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"showGame":{"editor":"boolean","default":true},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const showGame = this.props.showGame ?? true;
+    return { showGame, bg: showGame ? 'linear-gradient(135deg,#2B3A2E,#1C2620 60%,#2A2430)' : 'transparent' };
+  }
+}
+</script>
+</body>
+</html>
