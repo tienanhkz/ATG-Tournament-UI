@@ -4,6 +4,8 @@ Giao diện mẫu để tổ chức giải Liên Quân Mobile, thể thức tham
 
 Tách riêng khỏi web ATG (`ATG-Repository`).
 
+**Xem trực tiếp:** https://tienanhkz.github.io/ATG-Tournament-UI/ (khán giả) · https://tienanhkz.github.io/ATG-Tournament-UI/admin.html (ban tổ chức)
+
 ## Trang
 
 | File | Nội dung |
