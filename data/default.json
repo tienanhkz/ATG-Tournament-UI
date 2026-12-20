@@ -1,0 +1,30 @@
+{
+  "event": "ATG CHAMPIONSHIP",
+  "match": { "stage": "PLAYOFFS", "label": "TRẬN 10", "bo": 7, "results": "BBAAA", "countdownEnd": null, "sponsor": "Nhà tài trợ" },
+  "teams": {
+    "A": { "tag": "SKL", "name": "Sài Gòn Kỳ Lân", "color": "#FF6A1A", "coach": "[TÊN HLV]",
+      "players": [
+        { "name": "BLAZE", "role": "DSL", "hero": "Murad", "k": 1, "d": 0, "a": 4, "gold": 6.1, "dmg": 44.6, "taken": 62.4 },
+        { "name": "HYPER", "role": "RỪNG", "hero": "Raz", "k": 4, "d": 3, "a": 6, "gold": 6.5, "dmg": 113.5, "taken": 66.0 },
+        { "name": "LUMI", "role": "GIỮA", "hero": "Liliana", "k": 5, "d": 1, "a": 2, "gold": 6.0, "dmg": 64.4, "taken": 69.5 },
+        { "name": "SORA", "role": "RỒNG", "hero": "Hayate", "k": 0, "d": 0, "a": 7, "gold": 7.1, "dmg": 55.5, "taken": 45.7 },
+        { "name": "PIPO", "role": "HT", "hero": "Arum", "k": 0, "d": 0, "a": 9, "gold": 5.7, "dmg": 27.8, "taken": 80.9 }
+      ] },
+    "B": { "tag": "TLW", "name": "Thăng Long Warriors", "color": "#13A887", "coach": "[TÊN HLV]",
+      "players": [
+        { "name": "ZEPH", "role": "DSL", "hero": "Florentino", "k": 2, "d": 2, "a": 1, "gold": 7.2, "dmg": 69.3, "taken": 51.9 },
+        { "name": "NOVA", "role": "RỪNG", "hero": "Nakroth", "k": 2, "d": 1, "a": 2, "gold": 9.0, "dmg": 37.0, "taken": 42.3 },
+        { "name": "KIRA", "role": "GIỮA", "hero": "Tulen", "k": 0, "d": 2, "a": 3, "gold": 6.4, "dmg": 99.9, "taken": 48.2 },
+        { "name": "VEXX", "role": "RỒNG", "hero": "Elsu", "k": 0, "d": 1, "a": 3, "gold": 7.9, "dmg": 93.6, "taken": 44.4 },
+        { "name": "MOCHI", "role": "HT", "hero": "Zip", "k": 0, "d": 4, "a": 3, "gold": 5.6, "dmg": 24.8, "taken": 119.1 }
+      ] }
+  },
+  "game": {
+    "time": "14:45",
+    "A": { "gold": 50.9, "kills": 10, "dragon": 3, "slayer": 3, "tower": 9, "boss": 0 },
+    "B": { "gold": 44.6, "kills": 4, "dragon": 0, "slayer": 1, "tower": 2, "boss": 0 },
+    "goldDiff": "0,-0.1,-0.3,0.2,0.5,0.8,1.5,2.2,1.9,2.8,3.4,3,3.6,2.6,1.5,0.8,3.6,4.9,6.3"
+  },
+  "draft": { "turn": 1, "A": ["Tulen", "Florentino", "", ""], "B": ["Lauriel", "Yena", "", ""] },
+  "mvp": { "side": "A", "player": 2, "point": 9.8 }
+}

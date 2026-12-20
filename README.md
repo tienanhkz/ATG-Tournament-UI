@@ -17,6 +17,9 @@ Tách riêng khỏi web ATG (`ATG-Repository`).
 | `overlay/series.html` | Kết quả loạt trận ván 1–7 (THẮNG/THUA) + đồng hồ đếm ngược ván sau |
 | `overlay/mvp.html` | MVP sau ván: khung phát lại highlight, tỉ số loạt, K/D/A, điểm MVP, sát thương |
 | `overlay/stats.html` | Thống kê sau ván: thắng/thua, thời gian, sát thương từng tuyển thủ, chỉ số đội, biểu đồ vàng |
+| `control.html` | **Điều khiển overlay trực tiếp** cho BTC: đội, tỉ số loạt, đồng hồ đếm ngược, chỉ số trong trận, cấm chọn, tuyển thủ, MVP; xuất/nhập JSON |
+| `live.js` | Dữ liệu trận dùng chung giữa trang điều khiển và overlay (localStorage + BroadcastChannel, không cần máy chủ) |
+| `data/default.json` | Dữ liệu mẫu ban đầu |
 | `support.js` | Bộ chạy nhỏ cho định dạng trang thiết kế (`{{hole}}`, `<sc-for>`, `<sc-if>`, `setState`) |
 | `design/` | Bản gốc trên canvas thiết kế (`*.dc.html`, `canvas.json`) |
 
@@ -34,10 +37,10 @@ Dữ liệu trận hiện viết trong `renderVals()` của từng trang. Khi l�
 
 ## Dùng overlay trong OBS
 
-Thêm **Browser Source**, kích thước **1920 × 1080**, dán link overlay. Có thể chỉnh nhanh bằng tham số trên link:
+1. **Overlay:** thêm **Browser Source** 1920 × 1080 cho từng link `overlay/...` (danh sách có sẵn ở cuối trang `control.html`, có nút Chép).
+2. **Điều khiển:** trong OBS chọn **Docks → Custom Browser Docks**, thêm link `control.html`. Sửa ở dock này là overlay đổi ngay.
+3. Muốn điều khiển ở Chrome ngoài OBS thì overlay cũng phải mở trong chính Chrome đó (dữ liệu chỉ chia sẻ trong cùng một trình duyệt).
 
-- Trong trận, nền trong suốt: `overlay/hud.html?showGame=false`
-- Kết quả loạt trận: `overlay/series.html?results=BBAAA&countdown=300` (`A` = đội trái thắng, `B` = đội phải thắng; `countdown` tính bằng giây)
-- Lượt cấm chọn (vạch đỏ chạy sang đội đang chọn): `overlay/banpick.html?turn=2`
+Dữ liệu lưu trên máy (localStorage). Bấm **Xuất JSON** để lưu lại trận, **Nhập JSON** để mở lại, **Về dữ liệu mẫu** để làm lại từ đầu.
 
-Các ô "Ảnh tuyển thủ", "Logo", "Webcam" là chỗ trống để thay ảnh thật.
+`overlay/hud.html?showGame=true` hiện nền xem thử; mặc định nền trong suốt để đặt lên hình game. Khung webcam, camera sân khấu và khung highlight để trống cho nguồn hình của OBS nằm bên dưới.

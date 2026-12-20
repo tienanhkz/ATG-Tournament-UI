@@ -112,11 +112,12 @@
       if (typed.length === fresh.length) fresh.forEach((i, k) => { i.value = typed[k]; });
       window.scrollTo(0, y);
     };
-    comp.__schedule = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+    comp.__schedule = () => { if (!queued) { queued = true; setTimeout(draw, 0); } };
     draw();
     comp.componentDidMount && comp.componentDidMount();
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  const start = () => Promise.resolve(window.DC_BEFORE_BOOT).then(boot, boot);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();

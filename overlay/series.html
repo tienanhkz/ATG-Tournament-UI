@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Overlay kết quả loạt trận</title>
 <script src="../support.js"></script>
+<script src="../live.js"></script>
 </head>
 <body>
 <x-dc>
@@ -13,19 +14,15 @@
 </helmet>
 <div style="width:1920px;height:1080px;position:relative;overflow:hidden;font-family:'Saira',sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 40%,#4A0A1C,#1A050B 60%,#0B0609)">
 
-<div data-picture-slot style="position:absolute;left:0;bottom:0;width:560px;height:1000px;display:flex;align-items:center;justify-content:center;color:#B07A8A;font-size:18px">Ảnh tuyển thủ SKL (tách nền)</div>
-<div data-picture-slot style="position:absolute;right:0;bottom:0;width:560px;height:1000px;display:flex;align-items:center;justify-content:center;color:#B07A8A;font-size:18px">Ảnh tuyển thủ TLW (tách nền)</div>
-
-<div style="position:absolute;left:36px;top:30px;display:flex;align-items:center;gap:14px;font-size:20px;font-weight:800;letter-spacing:.08em"><svg width="40" height="40" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2 31 9v16l-14 7-14-7V9z" fill="none" stroke="#FF1E4E" stroke-width="2.5"/><path d="M11 22 17 10l6 12M13.5 18h7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>ATG CHAMPIONSHIP</div>
+<div style="position:absolute;left:36px;top:30px;display:flex;align-items:center;gap:14px;font-size:20px;font-weight:800;letter-spacing:.08em"><svg width="40" height="40" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2 31 9v16l-14 7-14-7V9z" fill="none" stroke="#FF1E4E" stroke-width="2.5"/><path d="M11 22 17 10l6 12M13.5 18h7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>{{event}}</div>
 
 <div style="position:absolute;left:50%;top:60px;transform:translateX(-50%);width:1100px;display:flex;flex-direction:column;align-items:center">
-<div style="display:flex;align-items:center;gap:20px;font-size:80px;font-weight:900;font-stretch:125%;line-height:1;white-space:nowrap"><span style="color:#FF1E4E">PLAYOFFS</span><span style="width:4px;height:70px;background:#fff"></span><span>TRẬN 10</span></div>
+<div style="display:flex;align-items:center;gap:20px;font-size:80px;font-weight:900;font-stretch:125%;line-height:1;white-space:nowrap"><span style="color:#FF1E4E">{{stage}}</span><span style="width:4px;height:70px;background:#fff"></span><span>{{label}}</span></div>
 <div style="margin-top:14px;background:#C8143E;padding:4px 40px;font-size:72px;font-weight:900;font-stretch:115%;line-height:1.1;letter-spacing:.04em;font-variant-numeric:tabular-nums">{{clock}}</div>
 <div style="margin-top:8px;font-size:16px;font-weight:700;letter-spacing:.2em;color:#E6B8C4">{{clockLabel}}</div>
-
 <div style="margin-top:18px;width:820px;background:rgba(8,3,5,.82);display:flex;flex-direction:column">
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
-<div style="display:flex;align-items:center;height:80px;border-bottom:1px solid #3A1E28">
+<div style="{{r.rowStyle}}">
 <div style="flex:1;display:flex;justify-content:center"><span style="{{r.aStyle}}">{{r.a}}</span></div>
 <div style="width:180px;text-align:center;font-size:30px;font-weight:800;font-stretch:110%">VÁN {{r.n}}</div>
 <div style="flex:1;display:flex;justify-content:center"><span style="{{r.bStyle}}">{{r.b}}</span></div>
@@ -35,28 +32,33 @@
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"results":{"editor":"text","default":"BBAAA"},"countdown":{"editor":"int","default":180,"min":0,"max":3600,"unit":"s"},"$preview":{"width":1920,"height":1080}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { left: p.countdown ?? 180 }; }
   componentDidMount() {
-    this.t = setInterval(() => this.setState({ left: Math.max(0, this.state.left - 1) }), 1000);
+    this.off = ATGLive.subscribe(() => this.forceUpdate());
+    this.t = setInterval(() => this.forceUpdate(), 500);
   }
-  componentWillUnmount() { clearInterval(this.t); }
   renderVals() {
-    const res = String(this.props.results ?? 'BBAAA').toUpperCase().replace(/[^AB]/g, '');
-    const left = this.state.left, mm = String(Math.floor(left / 60)).padStart(2, '0'), ss = String(left % 60).padStart(2, '0');
+    const s = ATGLive.get(), c = ATGLive.calc(s), A = s.teams.A, B = s.teams.B, bo = s.match.bo || 7;
+    const left = s.match.countdownEnd ? Math.max(0, Math.round((s.match.countdownEnd - Date.now()) / 1000)) : 0;
+    const clock = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
     const big = 'font-size:52px;font-weight:900;font-stretch:120%;letter-spacing:.04em;';
     const win = big + 'color:#FF1E4E', lose = big + 'color:#8C7A82';
-    const tag = (c) => 'display:inline-flex;align-items:center;justify-content:center;width:150px;height:58px;font-size:28px;font-weight:900;clip-path:polygon(0 0,86% 0,100% 50%,86% 100%,0 100%,10% 50%);background:' + c;
-    const cur = res.length;
+    const tag = (col) => 'display:inline-flex;align-items:center;justify-content:center;width:150px;height:58px;font-size:28px;font-weight:900;clip-path:polygon(0 0,86% 0,100% 50%,86% 100%,0 100%,10% 50%);background:' + col;
+    const over = c.wins.A >= c.need || c.wins.B >= c.need;
+    const h = Math.min(80, Math.floor(560 / bo));
     const rows = [];
-    for (let i = 6; i >= 0; i--) {
-      const r = res[i];
-      if (r) rows.push({ n: i + 1, a: r === 'A' ? 'THẮNG' : 'THUA', b: r === 'B' ? 'THẮNG' : 'THUA', aStyle: r === 'A' ? win : lose, bStyle: r === 'B' ? win : lose });
-      else if (i === cur) rows.push({ n: i + 1, a: 'SKL', b: 'TLW', aStyle: tag('#FF6A1A'), bStyle: tag('#13A887') });
-      else rows.push({ n: i + 1, a: '', b: '', aStyle: '', bStyle: '' });
+    for (let i = bo - 1; i >= 0; i--) {
+      const r = c.res[i], row = 'display:flex;align-items:center;height:' + h + 'px;border-bottom:1px solid #3A1E28';
+      if (r) rows.push({ n: i + 1, rowStyle: row, a: r === 'A' ? 'THẮNG' : 'THUA', b: r === 'B' ? 'THẮNG' : 'THUA', aStyle: r === 'A' ? win : lose, bStyle: r === 'B' ? win : lose });
+      else if (i === c.res.length && !over) rows.push({ n: i + 1, rowStyle: row, a: A.tag, b: B.tag, aStyle: tag(A.color), bStyle: tag(B.color) });
+      else rows.push({ n: i + 1, rowStyle: row, a: '', b: '', aStyle: '', bStyle: '' });
     }
-    return { rows, clock: mm + ':' + ss, clockLabel: left > 0 ? 'VÁN ' + (cur + 1) + ' BẮT ĐẦU SAU' : 'CHUẨN BỊ VÀO TRẬN' };
+    const champ = c.wins.A >= c.need ? A.tag : B.tag;
+    return {
+      event: s.event, stage: s.match.stage, label: s.match.label, rows, clock,
+      clockLabel: over ? champ + ' THẮNG CHUNG CUỘC ' + Math.max(c.wins.A, c.wins.B) + '–' + Math.min(c.wins.A, c.wins.B) : (left > 0 ? 'VÁN ' + c.gameNo + ' BẮT ĐẦU SAU' : 'CHUẨN BỊ VÀO VÁN ' + c.gameNo)
+    };
   }
 }
 </script>

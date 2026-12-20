@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Điều khiển overlay · ATG Arena</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Chakra+Petch:wght@600;700&amp;display=swap" rel="stylesheet">
+<script src="live.js"></script>
+<style>
+:root{--bg:#0A0E17;--panel:#121826;--line:#222B3D;--field:#0D121D;--text:#E8ECF4;--muted:#9AA6BD;--gold:#F5B841;--blue:#7FB0FF;--red:#FF8A9C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 'Be Vietnam Pro',system-ui,sans-serif}
+a{color:var(--gold)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid #1C2434;background:#0D121D;position:sticky;top:0;z-index:5}
+h1{margin:0;font:700 20px 'Chakra Petch',sans-serif;flex:1 1 220px}
+h2{margin:0 0 12px;font:700 17px 'Chakra Petch',sans-serif}
+main{max-width:1280px;margin:0 auto;padding:18px 20px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+section.wide{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+input,select{min-height:38px;padding:0 10px;border-radius:9px;border:1px solid #2A3449;background:var(--field);color:var(--text);font:inherit;font-size:14px;width:100%}
+input[type=color]{padding:2px;height:38px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+button{min-height:38px;padding:0 14px;border-radius:9px;border:1px solid #2E3850;background:#17202F;color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+button:hover{border-color:#46536F}
+button.pri{background:var(--gold);border-color:var(--gold);color:#14100A;font-weight:700}
+button.on-a{background:#1C3A7A;border-color:var(--blue)}
+button.on-b{background:#6A1A2A;border-color:var(--red)}
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sideA{color:var(--blue)} .sideB{color:var(--red)}
+.score{font:700 40px 'Chakra Petch',sans-serif;text-align:center}
+.step{display:flex;align-items:center;gap:4px}
+.step input{text-align:center;min-width:0}
+.step button{min-width:34px;padding:0}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th,td{padding:4px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td input{min-height:34px;padding:0 6px}
+.links li{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.links code{flex:1;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.muted{color:var(--muted);font-size:13px}
+.toast{position:fixed;right:18px;bottom:18px;background:#10261A;color:#7EE0A6;border:1px solid #1F5A3A;padding:10px 14px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion: reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Điều khiển overlay <span style="color:var(--gold)">· trực tiếp</span></h1>
+<span class="muted" id="sync">Đang tải…</span>
+<a href="admin.html">Về bảng BTC</a>
+<button id="export">Xuất JSON</button>
+<label style="flex-direction:row;align-items:center"><span class="muted" style="font-weight:600">Nhập JSON</span><input id="import" type="file" accept="application/json" style="width:auto;min-height:0;border:none;padding:0"></label>
+<button id="reset">Về dữ liệu mẫu</button>
+</header>
+
+<main>
+<section>
+<h2>Trận đấu</h2>
+<div class="grid g3">
+<label>Giải<input data-path="event"></label>
+<label>Vòng<input data-path="match.stage"></label>
+<label>Trận<input data-path="match.label"></label>
+<label>Thể thức<select data-path="match.bo" data-num><option value="3">BO3</option><option value="5">BO5</option><option value="7">BO7</option></select></label>
+<label>Nhà tài trợ<input data-path="match.sponsor"></label>
+<label>Thời gian ván<input data-path="game.time" placeholder="14:45"></label>
+</div>
+</section>
+
+<section>
+<h2>Hai đội <span class="muted">(A = bên trái, B = bên phải)</span></h2>
+<div class="grid g2">
+<div class="grid">
+<b class="sideA">Đội A</b>
+<label>Tên viết tắt<input data-path="teams.A.tag"></label>
+<label>Tên đầy đủ<input data-path="teams.A.name"></label>
+<label>HLV<input data-path="teams.A.coach"></label>
+<label>Màu đội<input type="color" data-path="teams.A.color"></label>
+</div>
+<div class="grid">
+<b class="sideB">Đội B</b>
+<label>Tên viết tắt<input data-path="teams.B.tag"></label>
+<label>Tên đầy đủ<input data-path="teams.B.name"></label>
+<label>HLV<input data-path="teams.B.coach"></label>
+<label>Màu đội<input type="color" data-path="teams.B.color"></label>
+</div>
+</div>
+<button id="swap" style="margin-top:12px">Đổi bên A ⇄ B</button>
+</section>
+
+<section>
+<h2>Kết quả loạt trận</h2>
+<div class="row" style="justify-content:center;gap:24px"><span class="sideA" id="tagA" style="font-weight:700"></span><span class="score" id="score"></span><span class="sideB" id="tagB" style="font-weight:700"></span></div>
+<div id="games" class="grid" style="margin-top:10px"></div>
+<p class="muted" style="margin:10px 0 0">Bấm đội thắng từng ván. Bấm lại để xóa. Các ván sau khi đã đủ số thắng tự khóa.</p>
+</section>
+
+<section>
+<h2>Đồng hồ đếm ngược</h2>
+<div class="score" id="clock">00:00</div>
+<div class="row" style="justify-content:center;margin-top:8px">
+<button data-cd="60">1 phút</button><button data-cd="180">3 phút</button><button data-cd="300">5 phút</button><button data-cd="600">10 phút</button>
+<button data-cd="-30">−30s</button><button data-cd="30">+30s</button><button data-cd="0">Dừng</button>
+</div>
+</section>
+
+<section>
+<h2>Chỉ số trong trận</h2>
+<table>
+<thead><tr><th scope="col" style="width:30%">Chỉ số</th><th scope="col" class="sideA" id="hA" style="width:35%">A</th><th scope="col" class="sideB" id="hB" style="width:35%">B</th></tr></thead>
+<tbody id="objs"></tbody>
+</table>
+<label style="margin-top:10px">Chênh lệch vàng theo phút (A trừ B, cách nhau dấu phẩy)<input data-path="game.goldDiff"></label>
+</section>
+
+<section>
+<h2>Cấm chọn</h2>
+<div class="row" style="margin-bottom:10px"><span class="muted">Lượt chọn</span><div class="step"><button data-turn="-1" aria-label="Lượt trước">◀</button><input data-path="draft.turn" data-num type="number" min="1" max="10" style="width:70px"><button data-turn="1" aria-label="Lượt sau">▶</button></div><span class="muted" id="turnSide"></span></div>
+<div class="grid g2">
+<div class="grid"><b class="sideA">Cấm của A</b><input data-path="draft.A.0" placeholder="Cấm 1"><input data-path="draft.A.1" placeholder="Cấm 2"><input data-path="draft.A.2" placeholder="Cấm 3"><input data-path="draft.A.3" placeholder="Cấm 4"></div>
+<div class="grid"><b class="sideB">Cấm của B</b><input data-path="draft.B.0" placeholder="Cấm 1"><input data-path="draft.B.1" placeholder="Cấm 2"><input data-path="draft.B.2" placeholder="Cấm 3"><input data-path="draft.B.3" placeholder="Cấm 4"></div>
+</div>
+</section>
+
+<section class="wide">
+<h2>Tuyển thủ</h2>
+<div style="overflow-x:auto"><table style="min-width:1000px">
+<thead><tr><th scope="col" style="width:5%">Đội</th><th scope="col" style="width:13%">Tên</th><th scope="col" style="width:10%">Vị trí</th><th scope="col" style="width:14%">Tướng</th><th scope="col" style="width:7%">Hạ</th><th scope="col" style="width:7%">Chết</th><th scope="col" style="width:7%">Hỗ trợ</th><th scope="col" style="width:9%">Vàng (k)</th><th scope="col" style="width:10%">Gây ra (k)</th><th scope="col" style="width:10%">Nhận (k)</th><th scope="col" style="width:8%">MVP</th></tr></thead>
+<tbody id="players"></tbody>
+</table></div>
+<div class="row" style="margin-top:10px"><label style="flex-direction:row;align-items:center;gap:8px">Điểm MVP<input data-path="mvp.point" data-num type="number" step="0.1" style="width:90px"></label></div>
+</section>
+
+<section class="wide">
+<h2>Link overlay cho OBS</h2>
+<p class="muted" style="margin-top:0">OBS: thêm <b>Browser Source</b> 1920 × 1080 với các link dưới. Mở trang này trong OBS qua <b>Docks → Custom Browser Docks</b> để mọi thay đổi hiện ngay trên overlay. Mở trong Chrome thường thì chỉ cập nhật cho overlay mở trong cùng Chrome.</p>
+<ul class="links" id="links" style="list-style:none;padding:0;margin:0"></ul>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  const $ = (q) => document.querySelector(q);
+  let S = null;
+  const ROLES = ['DSL', 'RỪNG', 'GIỮA', 'RỒNG', 'HT'];
+  const OBJS = [['kills', 'Hạ gục'], ['gold', 'Vàng (k)'], ['tower', 'Trụ'], ['dragon', 'Rồng'], ['slayer', 'Caesar'], ['boss', 'Boss']];
+  const OVERLAYS = [['hud.html?showGame=false', 'Trong trận (nền trong suốt)'], ['banpick.html', 'Cấm chọn + đội hình'], ['series.html', 'Kết quả loạt trận'], ['mvp.html', 'MVP sau ván'], ['stats.html', 'Thống kê sau ván']];
+
+  const get = (o, path) => path.split('.').reduce((v, k) => v == null ? v : v[k], o);
+  const put = (o, path, val) => { const ks = path.split('.'); const last = ks.pop(); ks.reduce((v, k) => v[k], o)[last] = val; };
+  const save = () => { ATGLive.set(S); paintDerived(); $('#sync').textContent = 'Đã gửi lúc ' + new Date().toLocaleTimeString('vi-VN'); };
+  const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 1600); };
+
+  function bindInputs(root) {
+    root.querySelectorAll('[data-path]').forEach(el => {
+      const v = get(S, el.dataset.path);
+      if (document.activeElement !== el) el.value = v == null ? '' : v;
+      if (el.dataset.bound) return;
+      el.dataset.bound = '1';
+      el.addEventListener('input', () => {
+        const raw = el.value;
+        put(S, el.dataset.path, (el.dataset.num !== undefined || el.type === 'number') ? (raw === '' ? 0 : Number(raw)) : raw);
+        save();
+      });
+    });
+  }
+
+  function paintPlayers() {
+    const tb = $('#players'); tb.innerHTML = '';
+    ['A', 'B'].forEach(side => S.teams[side].players.forEach((p, i) => {
+      const tr = document.createElement('tr');
+      const base = 'teams.' + side + '.players.' + i + '.';
+      const cell = (f, type, extra) => '<td><input data-path="' + base + f + '"' + (type ? ' type="number" step="any"' : '') + (extra || '') + ' aria-label="' + f + ' ' + p.name + '"></td>';
+      tr.innerHTML = '<th scope="row" class="side' + side + '">' + side + (i + 1) + '</th>' + cell('name') +
+        '<td><select data-path="' + base + 'role" aria-label="Vị trí">' + ROLES.map(r => '<option>' + r + '</option>').join('') + '</select></td>' +
+        cell('hero') + cell('k', 1) + cell('d', 1) + cell('a', 1) + cell('gold', 1) + cell('dmg', 1) + cell('taken', 1) +
+        '<td><button data-mvp="' + side + i + '" aria-pressed="false">MVP</button></td>';
+      tb.appendChild(tr);
+    }));
+    tb.querySelectorAll('[data-mvp]').forEach(b => b.onclick = () => { S.mvp.side = b.dataset.mvp[0]; S.mvp.player = Number(b.dataset.mvp.slice(1)); save(); toast('MVP: ' + S.teams[S.mvp.side].players[S.mvp.player].name); });
+    bindInputs(tb);
+  }
+
+  function paintObjs() {
+    const tb = $('#objs'); tb.innerHTML = '';
+    OBJS.forEach(([f, label]) => {
+      const tr = document.createElement('tr');
+      const step = f === 'gold' ? 0.5 : 1;
+      const box = (side) => '<td><div class="step"><button data-inc="game.' + side + '.' + f + '" data-by="-' + step + '" aria-label="Giảm ' + label + ' ' + side + '">−</button><input data-path="game.' + side + '.' + f + '" type="number" step="any" aria-label="' + label + ' ' + side + '"><button data-inc="game.' + side + '.' + f + '" data-by="' + step + '" aria-label="Tăng ' + label + ' ' + side + '">+</button></div></td>';
+      tr.innerHTML = '<th scope="row">' + label + '</th>' + box('A') + box('B');
+      tb.appendChild(tr);
+    });
+    tb.querySelectorAll('[data-inc]').forEach(b => b.onclick = () => {
+      const v = Math.max(0, Math.round(((Number(get(S, b.dataset.inc)) || 0) + Number(b.dataset.by)) * 10) / 10);
+      put(S, b.dataset.inc, v); save(); bindInputs(tb);
+    });
+    bindInputs(tb);
+  }
+
+  function paintDerived() {
+    const c = ATGLive.calc(S), bo = S.match.bo || 7;
+    $('#tagA').textContent = S.teams.A.tag; $('#tagB').textContent = S.teams.B.tag;
+    $('#hA').textContent = S.teams.A.tag; $('#hB').textContent = S.teams.B.tag;
+    $('#score').textContent = c.wins.A + ' : ' + c.wins.B;
+    const over = (k) => { const r = c.res.slice(0, k); return (r.match(/A/g) || []).length >= c.need || (r.match(/B/g) || []).length >= c.need; };
+    const g = $('#games'); g.innerHTML = '';
+    for (let i = 0; i < bo; i++) {
+      const r = c.res[i], locked = !r && (i > c.res.length || over(i));
+      const row = document.createElement('div'); row.className = 'row';
+      row.innerHTML = '<span style="width:56px;color:var(--muted);font-weight:600">Ván ' + (i + 1) + '</span>' +
+        '<button data-g="' + i + '" data-w="A" class="' + (r === 'A' ? 'on-a' : '') + '"' + (locked ? ' disabled' : '') + ' aria-pressed="' + (r === 'A') + '">' + S.teams.A.tag + ' thắng</button>' +
+        '<button data-g="' + i + '" data-w="B" class="' + (r === 'B' ? 'on-b' : '') + '"' + (locked ? ' disabled' : '') + ' aria-pressed="' + (r === 'B') + '">' + S.teams.B.tag + ' thắng</button>';
+      g.appendChild(row);
+    }
+    g.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
+      const i = Number(b.dataset.g), arr = c.res.split('');
+      if (arr[i] === b.dataset.w) arr.length = i; else { arr[i] = b.dataset.w; }
+      S.match.results = arr.join(''); save();
+    });
+    document.querySelectorAll('[data-mvp]').forEach(b => {
+      const on = b.dataset.mvp === S.mvp.side + S.mvp.player;
+      b.className = on ? 'pri' : ''; b.setAttribute('aria-pressed', on);
+    });
+    const t = Number(S.draft.turn) || 1;
+    $('#turnSide').textContent = 'Đang chọn: ' + (t % 2 === 1 ? S.teams.A.tag : S.teams.B.tag);
+  }
+
+  function paintAll() { bindInputs(document); paintPlayers(); paintObjs(); paintDerived(); }
+
+  function tickClock() {
+    const left = S && S.match.countdownEnd ? Math.max(0, Math.round((S.match.countdownEnd - Date.now()) / 1000)) : 0;
+    $('#clock').textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+  }
+
+  document.querySelectorAll('[data-cd]').forEach(b => b.onclick = () => {
+    const v = Number(b.dataset.cd), now = Date.now();
+    if (v === 0) S.match.countdownEnd = null;
+    else if (v === 30 || v === -30) S.match.countdownEnd = Math.max(now, (S.match.countdownEnd || now) + v * 1000);
+    else S.match.countdownEnd = now + v * 1000;
+    save(); tickClock();
+  });
+  document.querySelectorAll('[data-turn]').forEach(b => b.onclick = () => {
+    S.draft.turn = Math.min(10, Math.max(1, (Number(S.draft.turn) || 1) + Number(b.dataset.turn))); save(); bindInputs(document);
+  });
+  $('#swap').onclick = () => {
+    const t = S.teams.A; S.teams.A = S.teams.B; S.teams.B = t;
+    const g = S.game.A; S.game.A = S.game.B; S.game.B = g;
+    const d = S.draft.A; S.draft.A = S.draft.B; S.draft.B = d;
+    S.match.results = S.match.results.replace(/[AB]/g, x => x === 'A' ? 'B' : 'A');
+    S.game.goldDiff = String(S.game.goldDiff).split(',').map(v => -Number(v) || 0).join(',');
+    S.mvp.side = S.mvp.side === 'A' ? 'B' : 'A';
+    save(); paintAll(); toast('Đã đổi bên');
+  };
+  $('#reset').onclick = () => { if (confirm('Xóa dữ liệu hiện tại và quay về dữ liệu mẫu?')) ATGLive.reset().then(s => { S = JSON.parse(JSON.stringify(s)); paintAll(); toast('Đã về dữ liệu mẫu'); }); };
+  $('#export').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' }));
+    a.download = 'atg-tran-' + (S.match.label || 'tran').replace(/\s+/g, '-').toLowerCase() + '.json'; a.click();
+  };
+  $('#import').onchange = (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    f.text().then(t => { S = JSON.parse(t); save(); paintAll(); toast('Đã nhập ' + f.name); }).catch(() => toast('File JSON không đọc được'));
+  };
+
+  const base = location.href.replace(/control\.html.*$/, '');
+  $('#links').innerHTML = OVERLAYS.map(([u, n]) => '<li><span style="width:190px;flex:none">' + n + '</span><code>' + base + 'overlay/' + u + '</code><button data-copy="' + base + 'overlay/' + u + '">Chép</button><a href="overlay/' + u + '" target="_blank" rel="noopener">Mở</a></li>').join('');
+  document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => navigator.clipboard.writeText(b.dataset.copy).then(() => toast('Đã chép link')));
+
+  ATGLive.ready.then(s => {
+    S = JSON.parse(JSON.stringify(s));
+    paintAll(); tickClock(); setInterval(tickClock, 500);
+    $('#sync').textContent = 'Sẵn sàng';
+  });
+  ATGLive.subscribe(s => { if (s !== S) { S = JSON.parse(JSON.stringify(s)); paintAll(); } });
+})();
+</script>
+</body>
+</html>
